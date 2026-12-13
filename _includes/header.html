@@ -1,11 +1,13 @@
 
     <header>
 
+      {%- assign current_lang = page.lang | default: site.default_lang | default: 'en' -%}
+      {%- if current_lang == 'zh' -%}{%- assign home_url = '/zh/' -%}{%- else -%}{%- assign home_url = '/' -%}{%- endif -%}
       <!-- Nav Bar -->
       <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}">
         <div class="container">
-          {% if page.permalink != '/' -%}
-          <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl | prepend: site.url }}/">
+          {% if page.permalink != home_url -%}
+          <a class="navbar-brand title font-weight-lighter" href="{{ home_url | relative_url }}">
               {%- if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}  {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif -%}
           </a>
           {%- elsif site.enable_navbar_social -%}
@@ -25,16 +27,19 @@
           <div class="collapse navbar-collapse text-right" id="navbarNav">
             <ul class="navbar-nav ml-auto flex-nowrap">
 
-              {%- for page in site.pages -%}
-                {% if page.permalink == '/' %}
-                  {% assign about_title = page.title %}
+              {%- assign about_title = nil -%}
+              {%- for p in site.pages -%}
+                {%- assign p_lang = p.lang | default: 'en' -%}
+                {% if p.permalink == home_url and p_lang == current_lang %}
+                  {% assign about_title = p.title %}
                 {% endif %}
               {% endfor %}
+              {%- assign about_title = about_title | default: 'about' -%}
 
               <!-- About -->
-              <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-                <a class="nav-link" href="{{ '/' | relative_url }}">{{ about_title }}
-                  {%- if page.permalink == '/' -%}
+              <li class="nav-item {% if page.permalink == home_url %}active{% endif %}">
+                <a class="nav-link" href="{{ home_url | relative_url }}">{{ about_title }}
+                  {%- if page.permalink == home_url -%}
                   <span class="sr-only">(current)</span>
                   {%- endif -%}
                 </a>
@@ -53,7 +58,8 @@
               <!-- Other pages -->
               {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
               {%- for p in sorted_pages -%}
-              {%- if p.nav and p.autogen == nil -%}
+              {%- assign p_lang = p.lang | default: 'en' -%}
+              {%- if p.nav and p.autogen == nil and p_lang == current_lang -%}
               {%- if p.dropdown %}
               <li class="nav-item dropdown {% if page.title == p.title %}active{% endif %}">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ p.title }}
@@ -72,13 +78,13 @@
                 </div>
               </li>
               {%- else %}
-              <li class="nav-item {% if page.title == p.title %}active{% endif %}">
+              <li class="nav-item {% if page.permalink == p.permalink %}active{% endif %}">
                 {%- if p.home_anchor -%}
-                <a class="nav-link" href="{{ '/' | append: '#' | append: p.home_anchor | relative_url }}">{{ p.title }}
+                <a class="nav-link" href="{{ home_url | append: '#' | append: p.home_anchor | relative_url }}">{{ p.title }}
                 {%- else -%}
                 <a class="nav-link" href="{{ p.url | relative_url }}">{{ p.title }}
                 {%- endif -%}
-                  {%- if page.title == p.title -%}
+                  {%- if page.permalink == p.permalink -%}
                   <span class="sr-only">(current)</span>
                   {%- endif -%}
                 </a>
@@ -86,9 +92,14 @@
               {%- endif -%}
               {%- endif -%}
               {% endfor -%}
+
+              <!-- Language switcher -->
+              <li class="nav-item lang-switch-item">
+                {%- include lang_switch.html %}
+              </li>
               {%- if site.enable_darkmode %}
 
-              <!-- Toogle theme mode -->
+              <!-- Toggle theme mode -->
               <li class="toggle-container">
                 <button id="light-toggle" title="Change theme">
                   <i class="fas fa-moon"></i>

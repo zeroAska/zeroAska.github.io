@@ -1,0 +1,22 @@
+{%- comment -%}
+  Language switcher. Links to the current page's counterpart when it exists,
+  otherwise falls back to the other language's homepage.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.default_lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == 'zh' -%}
+  {%- assign switch_url = page.alt_lang_url | default: '/' -%}
+{%- else -%}
+  {%- assign switch_url = page.alt_lang_url | default: '/zh/' -%}
+{%- endif -%}
+<span class="lang-switch" role="group" aria-label="{{ t.language_selector | default: 'Language' }}">
+  {%- if lang == 'zh' -%}
+  <a class="lang-link" href="{{ switch_url | relative_url }}" hreflang="en" lang="en" data-set-lang="en">EN</a>
+  <span class="lang-sep" aria-hidden="true">|</span>
+  <span class="lang-current" aria-current="true" lang="zh-Hans">中文</span>
+  {%- else -%}
+  <span class="lang-current" aria-current="true">EN</span>
+  <span class="lang-sep" aria-hidden="true">|</span>
+  <a class="lang-link" href="{{ switch_url | relative_url }}" hreflang="zh" lang="zh-Hans" data-set-lang="zh">中文</a>
+  {%- endif -%}
+</span>

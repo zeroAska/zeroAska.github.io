@@ -21,6 +21,27 @@
     {% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+
+    <!-- Language alternates & first-visit language detection -->
+    {%- if page.alt_lang_url %}
+    {%- assign current_lang = page.lang | default: site.default_lang | default: 'en' -%}
+    <link rel="alternate" hreflang="{{ current_lang }}" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="{% if current_lang == 'zh' %}en{% else %}zh{% endif %}" href="{{ page.alt_lang_url | absolute_url }}">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('preferred-lang')) return;
+          var browser = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+          if (browser.indexOf('zh') !== 0) return;
+          var current = (document.documentElement.lang || 'en').toLowerCase();
+          if (current.indexOf('zh') === 0) return;
+          var alt = document.querySelector('link[rel="alternate"][hreflang="zh"]');
+          if (alt && alt.href) window.location.replace(alt.href);
+        } catch (e) {}
+      })();
+    </script>
+    {%- endif %}
+
     
     <!-- Dark Mode -->
     {% if site.enable_darkmode %}

@@ -1,0 +1,36 @@
+# UI strings for the multilingual site.
+# Each key must exist under every language block. Pages declare `lang: en|zh`
+# and link to their counterpart with `alt_lang_url`.
+en:
+  news: news
+  news_empty: No news so far...
+  selected_publications: selected publications
+  full_list_google_scholar: Full list on Google Scholar
+  projects: projects
+  code: code
+  github_users: GitHub users
+  copyright: Copyright
+  last_updated: Last updated
+  language_selector: Language
+  date_format: "%b %-d, %Y"
+  footer_text: >
+    Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with
+    <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
+    Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+
+zh:
+  news: 新闻
+  news_empty: 暂无新闻
+  selected_publications: 部分论文
+  full_list_google_scholar: 在 Google Scholar 查看完整列表
+  projects: 项目
+  code: 代码
+  github_users: GitHub 用户
+  copyright: 版权所有
+  last_updated: 最后更新
+  language_selector: 语言
+  date_format: "%Y年%-m月%-d日"
+  footer_text: >
+    由 <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> 与
+    <a href="https://github.com/alshedivat/al-folio">al-folio</a> 主题驱动，
+    托管于 <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>。

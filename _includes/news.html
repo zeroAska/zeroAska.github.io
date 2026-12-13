@@ -1,31 +1,35 @@
-          
+
+          {%- assign lang = page.lang | default: site.default_lang | default: 'en' -%}
+          {%- assign t = site.data.i18n[lang] -%}
+          {%- assign date_fmt = t.date_format | default: "%b %-d, %Y" -%}
+          {%- assign news_items = site.news | where: "lang", lang -%}
           <div class="news">
-            <h2>news</h2>
-            {% if site.news != blank -%} 
-            {%- assign news_size = site.news | size -%}
+            <h2>{{ t.news | default: 'news' }}</h2>
+            {% if news_items != blank -%}
+            {%- assign news_size = news_items | size -%}
             <div class="table-responsive" {% if site.news_scrollable and news_size > 3 %}style="max-height: 10vw"{% endif %}>
               <table class="table table-sm table-borderless">
-              {%- assign news = site.news | reverse -%}
+              {%- assign news = news_items | reverse -%}
               {% if site.news_limit %}
               {% assign news_limit = site.news_limit %}
               {% else %}
               {% assign news_limit = news_size %}
               {% endif %}
-              {% for item in news limit: news_limit %} 
+              {% for item in news limit: news_limit %}
                 <tr>
-                  <th scope="row">{{ item.date | date: "%b %-d, %Y" }}</th>
+                  <th scope="row">{{ item.date | date: date_fmt }}</th>
                   <td>
-                    {% if item.inline -%} 
+                    {% if item.inline -%}
                       {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
-                    {%- else -%} 
+                    {%- else -%}
                       <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-                    {%- endif %} 
+                    {%- endif %}
                   </td>
                 </tr>
-              {%- endfor %} 
+              {%- endfor %}
               </table>
             </div>
-          {%- else -%} 
-            <p>No news so far...</p>
-          {%- endif %} 
+          {%- else -%}
+            <p>{{ t.news_empty | default: 'No news so far...' }}</p>
+          {%- endif %}
           </div>

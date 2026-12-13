@@ -2,6 +2,8 @@
 layout: page
 permalink: /repositories/
 title: Code
+lang: en
+alt_lang_url: /zh/repositories/
 description: Selected Public Repos
 nav: true
 nav_order: 3

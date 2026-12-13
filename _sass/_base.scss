@@ -243,6 +243,52 @@ blockquote {
   }
 }
 
+// Language switcher
+
+.lang-switch-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: nowrap;
+
+  .lang-link,
+  .lang-current {
+    padding: 0 0.15rem;
+  }
+
+  .lang-link {
+    color: var(--global-text-color);
+    &:hover {
+      color: var(--global-hover-color);
+      text-decoration: none;
+    }
+  }
+
+  .lang-current {
+    font-weight: 600;
+    color: var(--global-theme-color);
+  }
+
+  .lang-sep {
+    color: var(--global-text-color-light);
+    margin: 0 0.1rem;
+  }
+}
+
+// Chinese typography fallbacks
+
+html[lang^="zh"] body {
+  font-family: "Roboto", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Heiti SC", sans-serif;
+}
+
 // Social (bottom)
 
 .social {

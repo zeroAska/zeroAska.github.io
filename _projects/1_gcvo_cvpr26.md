@@ -5,6 +5,9 @@ description: Fast and correspondence-free point cloud registration in RKHS with 
 img: assets/img/gcvo/kitti_00_gcvo_2nd_order.png
 importance: 1
 category: work
+lang: en
+permalink: /projects/gcvo/
+alt_lang_url: /zh/projects/gcvo/
 ---
 
 CVPR 2026 Highlight
@@ -16,7 +19,7 @@ Links:
 <a href="https://github.com/ToyotaResearchInstitute/gcvo">Code</a> |
 <a href="https://www.youtube.com/watch?v=D7dJ3j6qx7g">Demo video</a>
 
-Generalized-CVO estimates rigid SE(3) transforms between point clouds by maximizing a inner product with anisotropic kernels in a reproducing kernel Hilbert space. The method avoids explicit correspondences and combines geometric and appearance features with second-order Riemannian optimization on the SE(3) manifold.
+Generalized-CVO estimates rigid SE(3) transforms between point clouds by maximizing an inner product with anisotropic kernels in a reproducing kernel Hilbert space. The method avoids explicit correspondences and combines geometric and appearance features with second-order Riemannian optimization on the SE(3) manifold.
 
 Note: The original project website at `sites.google.com/tri.global/gcvo` is no longer maintained; this page now serves as the project page.
 

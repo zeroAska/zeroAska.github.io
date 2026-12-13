@@ -2,6 +2,8 @@
 layout: page
 permalink: /teaching/
 title: teaching
+lang: en
+alt_lang_url: /zh/teaching/
 description: Materials for courses you taught. Replace this text with your description.
 nav: false
 nav_order: 5
